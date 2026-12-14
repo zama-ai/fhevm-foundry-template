@@ -16,16 +16,6 @@ forge test
 The tests use [`@fhevm/forge`](https://github.com/zama-ai/fhevm-forge): they run the FHEVM protocol inside the test,
 with no network.
 
-## Deploy to Sepolia
-
-```bash
-forge script script/DeployFHECounter.s.sol --rpc-url <SEPOLIA_RPC_URL> --broadcast --interactives 1
-```
-
-`--interactives 1` asks for the deployer's private key, so the key stays out of files and of the shell history.
-
-Then interact with the contract from your dApp with the [Zama SDK](https://github.com/zama-ai/sdk).
-
 ## Documentation
 
 - [FHEVM documentation](https://docs.zama.org/homepage)
