@@ -8,7 +8,6 @@ dependencies/
 # Env
 .env
 .env.*
-!.env.example
 
 # Misc
 .DS_Store

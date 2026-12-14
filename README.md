@@ -19,15 +19,10 @@ with no network.
 ## Deploy to Sepolia
 
 ```bash
-cp .env.example .env
-# Fill in .env
-
-source .env
-forge script script/DeployFHECounter.s.sol \
-    --rpc-url $RPC_URL \
-    --private-key $DEPLOYER_PRIVATE_KEY \
-    --broadcast --verify
+forge script script/DeployFHECounter.s.sol --rpc-url <SEPOLIA_RPC_URL> --broadcast --interactives 1
 ```
+
+`--interactives 1` asks for the deployer's private key, so the key stays out of files and of the shell history.
 
 Then interact with the contract from your dApp with the [Zama SDK](https://github.com/zama-ai/sdk).
 
