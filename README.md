@@ -2,6 +2,8 @@
 
 A Foundry template for Solidity contracts that use Fully Homomorphic Encryption (FHE) with the FHEVM protocol by Zama.
 
+The example contract, `FHECounter`, can be deployed on any live chain where Zama FHEVM is supported.
+
 ## Run the tests
 
 You need [Foundry](https://www.getfoundry.sh/introduction/installation) (tested with 1.5.1).
