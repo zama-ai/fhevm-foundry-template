@@ -8,10 +8,7 @@ dependencies/
 # Env
 .env
 .env.*
-
-
-# Docs
-docs/book/
+!.env.example
 
 # Misc
 .DS_Store
