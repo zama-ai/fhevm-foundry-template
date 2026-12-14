@@ -9,42 +9,33 @@ FHEVM protocol by Zama.
 
 - **Foundry**: [Installation guide](https://book.getfoundry.sh/getting-started/installation)
 
-### Installation
+### Run the tests
 
-1. **Install dependencies**
+```bash
+git clone https://github.com/zama-ai/fhevm-foundry-template.git
+cd fhevm-foundry-template
+forge soldeer install
+forge test
+```
 
-   ```bash
-   forge soldeer install
-   ```
+`forge soldeer install` installs the pinned packages into `dependencies/`, as `soldeer.lock` lists them:
 
-2. **Compile and test**
+| Package | Version | Imported as |
+| --- | --- | --- |
+| `@fhevm-forge` | 0.14.1 | `@fhevm/forge/` |
+| `@fhevm-solidity` | 0.14.9 | `@fhevm/solidity/` |
+| `@encrypted-types` | 0.0.4 | `encrypted-types/` |
+| `forge-std` | 1.11.0 | `forge-std/` |
 
-   ```bash
-   forge build
-   forge test -vvv
-   ```
-
-3. **Deploy to local network**
-
-   Start an Anvil node with the FHEVM host contracts deployed (requires [forge-fhevm](../forge-fhevm)):
-
-   ```bash
-   # From the forge-fhevm directory
-   ./deploy-local.sh
-   ```
-
-   Then deploy to the local network:
-
-   ```bash
-   forge script script/DeployFHECounter.s.sol --rpc-url http://localhost:8545 --broadcast
-   ```
+Each test inherits `TestFhevm` from `@fhevm/forge`, which runs the FHEVM protocol in the test itself: `encryptUint32`
+encrypts an input for a contract and a user, and `decrypt` decrypts a value as a user.
 
 ---
 
 > [!WARNING]
 > 🚧 **Tests and scripts run only against the local FHEVM mock — never against Sepolia or any live FHEVM deployment.**
 >
-> `forge test` (and any script that depends on FHE decryption) relies on `forge-fhevm`'s in-memory mock of the FHEVM host contracts — mock KMS / input signers, plaintext database. Those mocks do not exist on a live network, so pointing tests or test-style scripts at Sepolia will fail:
+> `forge test` (and any script that depends on FHE decryption) relies on the in-test FHEVM stack of `@fhevm/forge` — test KMS and input signers, values kept in clear. That stack does not exist on a live network, so pointing tests or test-style scripts at Sepolia will fail:
 >
 > ```bash
 > # ❌ FAIL — no mock host contracts on Sepolia
@@ -54,20 +45,20 @@ FHEVM protocol by Zama.
 > forge script script/SomeFHEScript.s.sol --rpc-url http://sepolia --broadcast
 > ```
 >
-> To interact with a contract on Sepolia, deploy it (step 4 below) and interact through the [Zama SDK](https://github.com/zama-ai/sdk) from your dApp.
+> To interact with a contract on Sepolia, deploy it (below) and interact through the [Zama SDK](https://github.com/zama-ai/sdk) from your dApp.
 
-4. **Deploy to Sepolia Testnet**
+### Deploy to Sepolia Testnet
 
-   ```bash
-   cp .env.example .env
-   # Edit .env with your deployer key and RPC URL
+```bash
+cp .env.example .env
+# Edit .env with your deployer key and RPC URL
 
-   source .env
-   forge script script/DeployFHECounter.s.sol \
-       --rpc-url $RPC_URL \
-       --private-key $DEPLOYER_PRIVATE_KEY \
-       --broadcast --verify
-   ```
+source .env
+forge script script/DeployFHECounter.s.sol \
+    --rpc-url $RPC_URL \
+    --private-key $DEPLOYER_PRIVATE_KEY \
+    --broadcast --verify
+```
 
 ## Project Structure
 
@@ -76,17 +67,19 @@ fhevm-foundry-template/
 ├── src/                 # Smart contract source files
 │   └── FHECounter.sol   # Example FHE counter contract
 ├── test/                # Test files
-│   └── FHECounter.t.sol # Tests using forge-fhevm
+│   └── FHECounter.t.sol # Tests using @fhevm/forge
 ├── script/              # Deployment scripts
 │   └── DeployFHECounter.s.sol
-├── foundry.toml         # Foundry configuration
-└── remappings.txt       # Dependency remappings
+├── foundry.toml         # Foundry configuration and Soldeer dependencies
+├── remappings.txt       # Import paths into dependencies/
+└── soldeer.lock         # Pinned dependency versions
 ```
 
 ## Available Scripts
 
 | Script                                     | Description              |
 | ------------------------------------------ | ------------------------ |
+| `forge soldeer install`                    | Install dependencies     |
 | `forge build`                              | Compile all contracts    |
 | `forge test -vvv`                          | Run all tests            |
 | `forge test --match-test test_name -vvv`   | Run a single test        |
@@ -97,7 +90,7 @@ fhevm-foundry-template/
 
 - [FHEVM Documentation](https://docs.zama.org/fhevm)
 - [FHEVM Quick Start Tutorial](https://docs.zama.org/protocol/solidity-guides/getting-started/quick-start-tutorial)
-- [forge-fhevm Documentation](https://github.com/zama-ai/forge-fhevm/tree/main/docs)
+- [@fhevm/forge](https://www.npmjs.com/package/@fhevm/forge)
 
 ## License
 

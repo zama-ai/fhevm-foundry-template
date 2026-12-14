@@ -55,7 +55,9 @@ jobs:
           path: dependencies
           key: soldeer-${{ hashFiles('soldeer.lock') }}
 
-      - run: forge build --sizes
+      # Size check on the deployable contracts only: each test contract embeds the whole FHEVM stack of
+      # @fhevm/forge, goes over the EIP-170 limit, and is never deployed.
+      - run: forge build --sizes --skip test
 
   test:
     name: Tests
